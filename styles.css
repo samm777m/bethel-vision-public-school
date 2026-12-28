@@ -2,3 +2,16 @@
 @media(max-width:900px){.hero{grid-template-columns:1fr .8fr;padding-left:6vw;padding-right:6vw}.hero-art{height:320px}.primary-nav{gap:14px}.primary-nav a{font-size:11px}.campus-grid,.audience-grid{gap:12px}.campus-card,.audience-card{padding:22px 18px}.priority-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.site-header{height:68px;padding:0 18px}.menu-toggle{display:block}.primary-nav{display:none;position:absolute;top:67px;left:0;right:0;background:#fff;padding:16px 22px 22px;box-shadow:0 15px 20px #123b3518;align-items:stretch;flex-direction:column;gap:0}.primary-nav.open{display:flex}.primary-nav a{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.language-switch{align-self:flex-start;margin-top:14px}.hero{display:block;padding:62px 24px 35px;min-height:0}.hero h1{font-size:43px;letter-spacing:-2px}.hero-intro{font-size:15px}.hero-art{height:255px;margin:42px 4px 0}.stats-wrap{grid-template-columns:repeat(2,1fr);padding:20px 16px}.stat{padding:14px 12px;border-bottom:1px solid var(--line)}.stat:nth-child(2){border-right:0}.stat:nth-child(3),.stat:nth-child(4){border-bottom:0}.stat strong{font-size:25px}.section{padding:65px 23px}.intro-grid,.transparency-grid{grid-template-columns:1fr;gap:20px}.lead{font-size:20px}.campus-inner,.people-section .section{padding-top:65px;padding-bottom:65px}.campus-grid,.audience-grid{grid-template-columns:1fr}.campus-card{min-height:0}.campus-card p,.audience-card p{min-height:0}.split-heading{display:block}.split-heading .section-subtitle{margin-top:12px}.priority-grid{grid-template-columns:1fr}.priority-card{min-height:0}.chapter-callout{align-items:flex-start;gap:15px;padding:20px}.chapter-callout>div{min-width:95px}.chapter-callout strong{font-size:31px}.contact-band{display:block;padding:38px 24px}.contact-band .button{margin-top:22px}.site-footer{display:block}.site-footer p{margin:18px 0}.detail-dialog{padding:22px}.detail-dialog h2{font-size:23px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Photo-led facility cards */
+.facility-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.facility-card{padding:0 0 26px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start}
+.facility-card .facility-photo{display:block;width:100%;height:230px;object-fit:cover;margin:0 0 22px}
+.facility-card .card-number,.facility-card h3,.facility-card p,.facility-card .detail-button{margin-left:26px;margin-right:26px}
+.facility-card h3{margin-top:10px}
+.facility-card p{flex:1}
+.facility-card .detail-button{margin-top:12px}
+.dialog-photo{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin:0 0 22px}
+.dialog-content ul{padding-left:22px}
+.dialog-content li{margin:9px 0}
+@media(max-width:700px){.facility-grid{grid-template-columns:1fr;gap:18px}.facility-card .facility-photo{height:210px}.facility-card{padding-bottom:22px}.facility-card .card-number,.facility-card h3,.facility-card p,.facility-card .detail-button{margin-left:20px;margin-right:20px}}
