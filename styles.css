@@ -451,3 +451,19 @@ body.modal-open{overflow:hidden}
     object-fit:contain!important;
   }
 }
+
+/* Larger desktop campus-plan hero image */
+@media screen and (min-width:681px){
+  .hero{
+    grid-template-columns:minmax(0,32fr) minmax(0,68fr)!important;
+    column-gap:clamp(16px,2vw,28px)!important;
+    padding-left:clamp(22px,3.5vw,54px)!important;
+    padding-right:clamp(22px,3.5vw,54px)!important;
+  }
+  .hero > .hero-art.hero-photo-wrap{
+    width:100%!important;
+    max-width:100%!important;
+    aspect-ratio:16/9!important;
+    height:auto!important;
+  }
+}
