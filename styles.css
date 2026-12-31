@@ -47,3 +47,26 @@
 .partner-actions .button{margin-top:12px}
 @media(max-width:900px){.development-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.hero-photo-wrap{height:260px;min-height:260px}.feature-section{grid-template-columns:1fr;gap:24px}.feature-image,.feature-image img{min-height:250px}.care-feature{grid-template-columns:1fr;padding:55px 23px;gap:26px}.care-image,.care-image img{min-height:260px}.development-grid{grid-template-columns:1fr 1fr}.partner-band{grid-template-columns:1fr;gap:24px;padding:55px 23px}.partner-actions{padding:22px}.development-section{padding-top:65px;padding-bottom:65px}}
+
+/* Campus facilities layout matching the approved visual reference */
+.campus-inner>.section-heading .eyebrow{color:#9b762f}
+.campus-inner>.section-heading h2{font:700 clamp(30px,4vw,42px) Georgia,serif;letter-spacing:-.6px}
+.campus-plan-link{margin:14px 0 18px}
+.campus-plan-link .text-link{color:#936a24;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.facility-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.facility-card{background:#f3f5f5;border:1px solid #dce2e5;border-radius:0;min-height:0;padding:0 0 24px}
+.facility-card .facility-photo{height:175px;margin-bottom:20px;border-radius:0}
+.facility-card h3{font:400 25px/1.08 Georgia,serif;color:var(--ink);margin:0 24px 18px}
+.facility-card p{font-size:14px;line-height:1.65;color:#4d6170;margin:0 24px 24px;min-height:50px}
+.facility-card .detail-button{margin:0 24px;background:#102e48;color:#fff;border:1px solid #102e48;border-radius:3px;padding:13px 20px;font-weight:700}
+.detail-dialog{border-radius:4px;padding:30px;width:min(650px,calc(100% - 28px));max-height:82vh;overflow:auto}
+.detail-dialog::backdrop{background:rgba(9,29,47,.76);backdrop-filter:none}
+.dialog-close{border:0;background:#102e48;color:#fff;border-radius:0;padding:12px 17px;width:auto;height:auto;font:500 14px inherit;cursor:pointer}
+.dialog-kicker{color:#9b762f}
+.detail-dialog h2{font:400 32px/1.15 Georgia,serif;color:#24394b;margin:16px 0}
+.dialog-content{font-size:14px;line-height:1.75;color:#344b5e}
+.dialog-content strong{display:block;margin-top:16px;color:#23394c}
+.dialog-content p{margin:10px 0}
+.dialog-content li{margin:8px 0}
+@media(max-width:900px){.facility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.facility-grid{grid-template-columns:1fr}.facility-card .facility-photo{height:205px}.facility-card h3{font-size:24px}.detail-dialog{padding:22px}.detail-dialog h2{font-size:27px}}
