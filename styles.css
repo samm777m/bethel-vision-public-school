@@ -421,3 +421,33 @@ body.modal-open{overflow:hidden}
     object-position:center!important;
   }
 }
+
+/* Give the campus master-plan image stronger visual prominence on desktop/tablet */
+@media screen and (min-width:681px){
+  .hero{
+    grid-template-columns:minmax(0,42fr) minmax(0,58fr)!important;
+    column-gap:clamp(18px,2.5vw,34px)!important;
+    padding-left:clamp(24px,4.5vw,68px)!important;
+    padding-right:clamp(24px,4.5vw,68px)!important;
+  }
+  .hero > .hero-art.hero-photo-wrap{
+    width:100%!important;
+    aspect-ratio:16/9!important;
+    max-height:none!important;
+  }
+  .feature-section{
+    grid-template-columns:minmax(0,42fr) minmax(0,58fr)!important;
+    gap:clamp(22px,3vw,44px)!important;
+  }
+  .feature-image.campus-plan-image{
+    width:100%!important;
+    min-height:0!important;
+    aspect-ratio:16/9!important;
+  }
+  .feature-image.campus-plan-image img{
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    object-fit:contain!important;
+  }
+}
