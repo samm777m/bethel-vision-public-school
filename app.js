@@ -27,29 +27,43 @@ families:{en:"Information for parents & students",hi:"अभिभावको�
 const grid = document.getElementById("priorityGrid");
 const lang = () => document.documentElement.lang === "hi" ? "hi" : "en";
 function renderSections(){grid.innerHTML=sections.map(s=>'<article class="priority-card"><span class="priority-no">'+s.n+'</span><div><h3>'+s[lang()]+'</h3><p>'+s.chap+' · '+s.desc+'</p></div></article>').join("");}
-function applyLanguage(){const l=lang();document.querySelectorAll("[data-en]").forEach(el=>{const value=el.dataset[l];if(value!==undefined)el.textContent=value;});document.querySelectorAll("[data-hi-html]").forEach(el=>{if(l==="hi")el.innerHTML=el.dataset.hiHtml;else el.innerHTML=el.dataset.enHtml||"";});document.getElementById("languageSwitch").textContent=l==="en"?"हिन्दी":"English";renderSections();}
+function applyLanguage(){const l=lang();document.querySelectorAll("[data-en]").forEach(el=>{const value=el.dataset[l];if(value!==undefined)el.textContent=value;});document.querySelectorAll("[data-hi-html]").forEach(el=>{if(l==="hi")el.innerHTML=el.dataset.hiHtml;else el.innerHTML=el.dataset.enHtml||"";});document.getElementById("languageSwitch").textContent=l==="en"?"हिन्दी":"English";renderSections();document.querySelectorAll(".facility-card .facility-detail").forEach(detail=>{const card=detail.closest(".facility-card");const button=card&&card.querySelector(".detail-button");const panel=button&&panels[button.dataset.panel];if(panel)detail.innerHTML=panel[l+"Body"]||panel.enBody||"";});document.querySelectorAll(".facility-card .detail-button[aria-expanded='true']").forEach(button=>button.textContent=l==="hi"?"विवरण छिपाएँ":"Hide Details");}
 document.getElementById("languageSwitch").addEventListener("click",()=>{document.documentElement.lang=lang()==="en"?"hi":"en";applyLanguage();});
-const dialog=document.getElementById("detailDialog");
-function openPanel(key){
+let openFacilityCard=null;
+function toggleFacilityDetails(button){
+  const card=button.closest(".facility-card");
+  if(!card)return;
+  const key=button.dataset.panel;
   const panel=panels[key];
   if(!panel)return;
+  const existing=card.querySelector(".facility-detail");
   const language=lang();
-  document.getElementById("dialogTitle").textContent=panel[language]||panel.en;
-  document.getElementById("dialogContent").innerHTML=panel[language+"Body"]||panel.enBody||"<p>Details will be added.</p>";
-  if(dialog.open)dialog.close();
-  try{dialog.showModal();}
-  catch(error){dialog.setAttribute("open","");dialog.classList.add("dialog-fallback-open");}
-}
-document.querySelectorAll("button[data-panel]").forEach(button=>{
-  button.type="button";
-  button.addEventListener("click",event=>{
-    event.preventDefault();
-    openPanel(button.dataset.panel);
+  if(existing){
+    existing.remove();
+    button.textContent=language==="hi"?"विवरण देखें":"View Details";
+    button.setAttribute("aria-expanded","false");
+    openFacilityCard=null;
+    return;
+  }
+  document.querySelectorAll(".facility-card .facility-detail").forEach(detail=>{
+    const parent=detail.closest(".facility-card");
+    detail.remove();
+    const otherButton=parent.querySelector(".detail-button");
+    if(otherButton){otherButton.textContent=lang()==="hi"?"विवरण देखें":"View Details";otherButton.setAttribute("aria-expanded","false");}
   });
+  const detail=document.createElement("div");
+  detail.className="facility-detail";
+  detail.innerHTML=panel[language+"Body"]||panel.enBody||"";
+  button.insertAdjacentElement("afterend",detail);
+  button.textContent=language==="hi"?"विवरण छिपाएँ":"Hide Details";
+  button.setAttribute("aria-expanded","true");
+  openFacilityCard=card;
+}
+document.querySelectorAll(".facility-card .detail-button").forEach(button=>{
+  button.type="button";
+  button.setAttribute("aria-expanded","false");
+  button.addEventListener("click",()=>toggleFacilityDetails(button));
 });
-document.getElementById("dialogClose").type="button";
-document.getElementById("dialogClose").addEventListener("click",()=>{if(dialog.open)dialog.close();dialog.classList.remove("dialog-fallback-open");dialog.removeAttribute("open");});
-dialog.addEventListener("click",event=>{if(event.target===dialog){if(dialog.open)dialog.close();dialog.classList.remove("dialog-fallback-open");dialog.removeAttribute("open");}});
 const menu=document.getElementById("primaryNav"),toggle=document.getElementById("menuToggle");
 toggle.addEventListener("click",()=>{const open=menu.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"×":"☰";});
 menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰";}));
