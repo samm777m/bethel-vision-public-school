@@ -82,3 +82,24 @@
 .detail-dialog::backdrop{background:rgba(9,29,47,.76)}
 .dialog-close{font:500 14px Arial,sans-serif}
 @media(max-width:650px){.facility-card{padding:22px 0}.facility-card p{min-height:0}}
+
+/* Inline expandable facility details: content appears below its own button */
+.detail-dialog{display:none!important}
+.facility-card .facility-detail{
+  margin:18px 24px 0;
+  padding:16px 0 0;
+  border-top:1px solid #d4dce1;
+  color:#344b5e;
+  font-size:13px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+.facility-card .facility-detail p{margin:0 0 12px;min-height:0;font-size:13px;line-height:1.7;color:#344b5e}
+.facility-card .facility-detail ul{margin:8px 0 14px;padding-left:19px}
+.facility-card .facility-detail li{margin:0 0 8px}
+.facility-card .facility-detail strong{color:#1c3449}
+.facility-card .detail-button[aria-expanded="true"]{background:#244a68;border-color:#244a68}
+@media(max-width:650px){
+  .facility-card .facility-detail{margin-left:20px;margin-right:20px}
+  .facility-card .facility-detail p{font-size:13px}
+}
