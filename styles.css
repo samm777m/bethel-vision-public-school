@@ -145,3 +145,14 @@ body.modal-open{overflow:hidden}
 .facility-modal-panel .dialog-footnote{font-size:11px;line-height:1.6;color:#71818c;margin-top:18px}
 .facility-modal-panel .dialog-close{background:#102e48;color:#fff;border:0;border-radius:0;padding:12px 17px;font:500 14px Arial,sans-serif;cursor:pointer}
 @media(max-width:650px){.facility-modal{padding:14px}.facility-modal-panel{padding:20px;max-height:80vh}.facility-modal-panel h2{font-size:27px}.facility-modal-panel .dialog-content{font-size:13px}}
+
+/* Display the supplied BVPS master-plan image in full without cropping */
+.hero-photo-wrap{background:#f4f7fb;min-height:0;aspect-ratio:16/9;border:1px solid #d8e1ea;border-radius:12px}
+.hero-photo{object-fit:contain;background:#f4f7fb}
+.hero-photo-wrap:after,.hero-photo-wrap .art-label{display:none}
+.campus-plan-image{background:#f4f7fb;border:1px solid #d8e1ea;border-radius:12px;min-height:0;aspect-ratio:16/9}
+.campus-plan-image img{object-fit:contain!important;min-height:0!important;height:100%;background:#f4f7fb}
+@media(max-width:700px){
+ .hero-photo-wrap{aspect-ratio:16/9;min-height:0}
+ .campus-plan-image{aspect-ratio:16/9;min-height:0}
+}
