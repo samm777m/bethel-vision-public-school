@@ -70,3 +70,15 @@
 .dialog-content li{margin:8px 0}
 @media(max-width:900px){.facility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.facility-grid{grid-template-columns:1fr}.facility-card .facility-photo{height:205px}.facility-card h3{font-size:24px}.detail-dialog{padding:22px}.detail-dialog h2{font-size:27px}}
+
+/* Clean facility cards and reliable detail-window interaction */
+.facility-card .facility-photo{display:none!important}
+.facility-card{background:#f3f5f5;border:1px solid #dce2e5;border-radius:0;padding:24px 0 24px;min-height:225px}
+.facility-card h3{margin:0 24px 18px}
+.facility-card p{margin:0 24px 24px;min-height:58px}
+.facility-card .detail-button{margin:0 24px;background:#102e48;color:#fff;border:1px solid #102e48;border-radius:3px;padding:13px 20px;min-height:44px;font:700 13px Manrope,Arial,sans-serif;cursor:pointer}
+.facility-card .detail-button:hover{background:#1b4566;border-color:#1b4566}
+.detail-dialog[open],.detail-dialog.dialog-fallback-open{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;z-index:9999}
+.detail-dialog::backdrop{background:rgba(9,29,47,.76)}
+.dialog-close{font:500 14px Arial,sans-serif}
+@media(max-width:650px){.facility-card{padding:22px 0}.facility-card p{min-height:0}}
