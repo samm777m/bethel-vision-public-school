@@ -103,3 +103,32 @@
   .facility-card .facility-detail{margin-left:20px;margin-right:20px}
   .facility-card .facility-detail p{font-size:13px}
 }
+
+/* Exact three-card campus row and centred information popup */
+.facility-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px}
+.facility-card{display:flex;flex-direction:column;align-items:flex-start;background:#f3f5f5;border:1px solid #dce2e5;border-radius:0;padding:22px 0 22px;min-height:220px}
+.facility-card h3{font:400 24px/1.08 Georgia,serif;color:#263c50;margin:0 20px 16px}
+.facility-card p{font-size:14px;line-height:1.6;color:#344b5e;margin:0 20px 22px;min-height:48px}
+.facility-card .detail-button{margin:0 20px;margin-top:auto;background:#102e48;color:#fff;border:1px solid #102e48;border-radius:2px;padding:13px 18px;min-height:44px;font:700 13px Manrope,Arial,sans-serif;cursor:pointer}
+.detail-dialog{display:block;position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(650px,calc(100% - 28px));max-height:82vh;overflow:auto;margin:0;padding:30px;background:#fff;border:1px solid #d9e0e4;border-radius:4px;box-shadow:0 18px 60px rgba(0,0,0,.22);z-index:9999}
+.detail-dialog:not([open]):not(.dialog-fallback-open){display:none}
+.detail-dialog::backdrop{background:rgba(9,29,47,.76)}
+.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.dialog-kicker{font-size:11px;letter-spacing:2px;font-weight:800;color:#9b762f}
+.dialog-close{background:#102e48;color:white;border:0;border-radius:0;padding:12px 17px;font:500 14px Arial,sans-serif;cursor:pointer}
+.detail-dialog h2{font:400 32px/1.15 Georgia,serif;color:#263c50;margin:16px 0}
+.dialog-content{font-size:14px;line-height:1.7;color:#344b5e}
+.dialog-content p{margin:10px 0}
+.dialog-content li{margin:8px 0}
+.dialog-content strong{color:#263c50}
+.dialog-footnote{font-size:11px;line-height:1.6;color:#71818c;margin-top:18px}
+@media(max-width:650px){
+ .facility-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px}
+ .facility-card{padding:15px 0;min-height:185px}
+ .facility-card h3{font-size:17px;line-height:1.12;margin:0 10px 11px}
+ .facility-card p{font-size:11px;line-height:1.45;margin:0 10px 14px;min-height:55px}
+ .facility-card .detail-button{margin:0 10px;padding:10px 7px;min-height:38px;width:calc(100% - 20px);font-size:10px}
+ .detail-dialog{padding:20px;width:calc(100% - 30px);max-height:78vh}
+ .detail-dialog h2{font-size:27px}
+ .dialog-content{font-size:13px}
+}
