@@ -132,3 +132,16 @@
  .detail-dialog h2{font-size:27px}
  .dialog-content{font-size:13px}
 }
+
+/* Robust custom popup for facility cards, including mobile browsers */
+body.modal-open{overflow:hidden}
+.facility-modal{display:none;position:fixed;inset:0;z-index:100000;background:rgba(9,29,47,.76);padding:20px;align-items:center;justify-content:center}
+.facility-modal.is-open{display:flex}
+.facility-modal-panel{width:min(650px,100%);max-height:82vh;overflow-y:auto;background:#fff;border:1px solid #d9e0e4;border-radius:4px;padding:30px;box-shadow:0 18px 60px rgba(0,0,0,.22);color:#344b5e}
+.facility-modal-panel h2{font:400 32px/1.15 Georgia,serif;color:#263c50;margin:16px 0}
+.facility-modal-panel .dialog-content{font-size:14px;line-height:1.7}
+.facility-modal-panel .dialog-content p{margin:10px 0}
+.facility-modal-panel .dialog-content li{margin:8px 0}
+.facility-modal-panel .dialog-footnote{font-size:11px;line-height:1.6;color:#71818c;margin-top:18px}
+.facility-modal-panel .dialog-close{background:#102e48;color:#fff;border:0;border-radius:0;padding:12px 17px;font:500 14px Arial,sans-serif;cursor:pointer}
+@media(max-width:650px){.facility-modal{padding:14px}.facility-modal-panel{padding:20px;max-height:80vh}.facility-modal-panel h2{font-size:27px}.facility-modal-panel .dialog-content{font-size:13px}}
